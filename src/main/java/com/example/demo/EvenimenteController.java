@@ -36,7 +36,6 @@ public class EvenimenteController {
 
     @PostMapping("jpa/evenimente")
     public Eveniment saveEveniment(@RequestBody Eveniment eveniment) {
-        eveniment.setId(null);
         return repository.save(eveniment);
     }
 
@@ -48,9 +47,10 @@ public class EvenimenteController {
     }
 
     @DeleteMapping("jpa/evenimente/id/{id}")
-    public void deleteById(@PathVariable long id) {
+    public String deleteById(@PathVariable long id) {
         if (!repository.existsById(id))
-            throw new EvenimentNotFoundException("Evenimentul cu id-ul " + id + " nu a fost gasit");
+            return "Evenimentul cu id-ul " + id + " nu a fost gasit";
         repository.deleteById(id);
+        return "Evenimentul cu id-ul " + id + " a fost sters";
     }
 }

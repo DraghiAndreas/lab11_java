@@ -36,4 +36,5 @@ public class Eveniment {
     private LocalTime ora;
 
     private float pret;
+
 }
